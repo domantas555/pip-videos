@@ -1,0 +1,15 @@
+node_modules
+*.onnx
+*.bin
+*.wav
+*.m4a
+t.js
+t.json
+film.js
+!/film.html
+*/film.html
+*/s/
+*/a.mp4
+*/b.mp4
+l.txt
+__pycache__
