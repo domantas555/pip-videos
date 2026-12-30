@@ -60,10 +60,34 @@ K=L['door']['e']-.2
 for i in range(3):put(fx,K+.06+i*.24,thud(),.6);put(fx,K+.06+i*.24,bp(rs.normal(size=2400),300,1500)*np.exp(-np.arange(2400)/300),.8)
 put(fx,L['w1']['s']-.18,slide(.3,300,520),.05);put(fx,36.1,ding(1319),.08);put(fx,36.25,ding(1568),.08)
 put(fx,L['end2']['s'],slide(1.6,220,1000),.08);put(fx,L['end2']['s'],whoosh(1.5,300,2500),.4)
+''','houses':'''
+def step(t,g=.35):put(fx,t,thud(),g);put(fx,t,boing(1,.18),.03)
+q=W('hook','houses')-.55
+for i in range(3):put(fx,q+i*.12,boing(1,.5),.2)
+w=W('hook','and');[step(w+.1+i*.35,.3) for i in range(4)]
+for i in range(3):put(fx,L['mail']['s']+.5+i*.45,slide(.35,900,520),.05)
+q=W('beach','woke');put(fx,q,boing(1,.4),.12);put(fx,L['beach']['s'],whoosh(2.4,300,1600),.35)
+for i in range(13):put(fx,L['candy']['s']+.05+i*.185,thud(),.28,(-1)**i*.4)
+put(fx,W('candy','running'),slide(.6,500,1300),.06);put(fx,W('pip','asleep'),slide(.8,420,180),.05)
+for i in range(5):put(fx,L['laugh']['s']+.1+i*.3,boing(0,.25),.07,(-1)**i*.5)
+r0=L['storm']['s'];r1=L['fit']['s'];put(fx,r0,bp(rs.normal(size=int((r1-r0)*SR)),900,5000),.035)
+q=W('st2','giant');put(fx,q,rumble(2.2),2.2);put(fx,q+.45,rumble(1.6),1.6);put(fx,q,thud(),.8)
+for i in range(13):put(fx,L['st3']['s']+.05+i*.185,thud(),.32,(-1)**i*.5)
+put(fx,W('st3','ran'),whoosh(1.0,300,3500),.7)
+put(fx,L['mine2']['s'],ding(1047),.12);put(fx,L['mine2']['s']+.12,ding(1568),.12)
+put(fx,W('open','one')-.1,pop(),.35);d=W('open','door')-.35;put(fx,d,slide(.45,240,420),.07)
+for f,x in((784,0),(988,.1),(1175,.2),(1568,.3)):put(fx,d+.2+x,ding(f),.07)
+for i in range(8):put(fx,L['fit']['s']+.1+i*.13,pop(),.1,(-1)**i*.5)
+for i in range(6):put(fx,L['bath']['s']+i*.24,pop(),.12,(-1)**i*.4)
+r0=L['warm']['s'];put(fx,r0,bp(rs.normal(size=int((L['ask']['s']-r0)*SR)),900,5000),.02)
+for i in range(4):put(fx,r0+.4+i*.6,ding(1319+i*150),.04)
+put(fx,L['h1']['e']+.05,ding(1319),.07);put(fx,L['h1']['e']+.2,ding(1760),.07)
+r=W('h3','legs')-.1;put(fx,r,boing(1,.7),.32);put(fx,r,whoosh(.4),.4)
+for i in range(5):step(L['h3']['e']+.3+i*.285,.4)
 '''}[D]
-cfg={'shadow':((-1,-1),(22.0,33.5),(9,9),124),'words':((22.8,38.6),(-1,-1),(48.9,60),130),'gravity':((25.0,28.2),(12,24.9),(9,9),118)}[D]
+cfg={'houses':((18.1,24.7),(26.3,35.8),(9,9),122),'shadow':((-1,-1),(22.0,33.5),(9,9),124),'words':((22.8,38.6),(-1,-1),(48.9,60),130),'gravity':((25.0,28.2),(12,24.9),(9,9),118)}[D]
 src=src[:a]+ev+src[b:]
 src=src.replace("60/126",f"60/{cfg[3]}").replace("dan=18.6<t<31.5;top=31.5<=t<37.6",f"dan={cfg[0][0]}<t<{cfg[0][1]};top={cfg[1][0]}<=t<{cfg[1][1]}").replace("stop=50.5<t<52.6",f"stop={cfg[2][0]}<t<{cfg[2][1]}" if D=='words' else "stop=False")
-key={'shadow':"A=[[62,66,69],[59,62,66],[55,59,62],[57,61,64]];B=[[59,62,66],[55,59,62],[52,55,59],[54,58,61]]",'words':"A=[[65,69,72],[60,64,67],[62,65,69],[58,62,65]];B=[[62,65,69],[58,62,65],[55,58,62],[57,61,64]]",'gravity':"A=[[67,71,74],[64,67,71],[60,64,67],[62,66,69]];B=[[64,67,71],[60,64,67],[57,60,64],[59,63,66]]"}[D]
+key={'houses':"A=[[64,68,71],[61,64,68],[57,61,64],[59,63,66]];B=[[61,64,68],[57,61,64],[54,57,61],[56,60,63]]",'shadow':"A=[[62,66,69],[59,62,66],[55,59,62],[57,61,64]];B=[[59,62,66],[55,59,62],[52,55,59],[54,58,61]]",'words':"A=[[65,69,72],[60,64,67],[62,65,69],[58,62,65]];B=[[62,65,69],[58,62,65],[55,58,62],[57,61,64]]",'gravity':"A=[[67,71,74],[64,67,71],[60,64,67],[62,66,69]];B=[[64,67,71],[60,64,67],[57,60,64],[59,63,66]]"}[D]
 i=src.index("A=[[60");j=src.index(";pat=");src=src[:i]+key+src[j:]
 exec(src)
