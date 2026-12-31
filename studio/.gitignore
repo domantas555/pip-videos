@@ -13,3 +13,5 @@ film.js
 */b.mp4
 l.txt
 __pycache__
+render.log
+*.tmp.mp4

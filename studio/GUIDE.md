@@ -8,3 +8,5 @@ Look: Pip (`pip()` in eng.js) is an original character: yellow hoodie, mint bean
 5. `snd2.py`: add NAME to the `ev` (sound effects), `cfg` (tense part, soft part, silent part, tempo) and `key` (chords) tables.
 6. `python3 prep.py NAME`, then `EP=NAME python3 r.py shots 1080 1.5 4 7 ...` and look at the pictures in NAME/s/ (at least one per shot). Fix cropped faces, hidden faces and wrong timing.
 7. `bash render.sh NAME ../videos/NAME.mp4`, check length and frames, add the story to the "Used stories" line in ../README.md, commit and push to main.
+
+Tips: a voice written as `af_sky@1.28` is pitched up (tiny creature). Captions sit at 72% of the height, so aim the camera low enough that mouths stay above them. `bash sheet.sh NAME` makes contact sheets of the test shots; `bash check.sh FILE.mp4 OUT.png` checks a finished video. More patterns: newyear/ep.js (snow, fireworks, calendar, hilltop) and sneeze/ep.js (Grandma, body swap, rooms, puddles).

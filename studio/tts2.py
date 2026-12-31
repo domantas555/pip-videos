@@ -1,4 +1,5 @@
 import json,re,numpy as np,soundfile as sf
+from scipy.signal import resample_poly
 from kokoro_onnx import Kokoro
 k=Kokoro('kokoro-v1.0.onnx','voices-v1.0.bin')
 N='am_puck'
@@ -7,8 +8,11 @@ import sys;D=sys.argv[1]
 L=[tuple([l[0],l[1] or N]+l[2:]) for l in json.load(open(D+'/lines.json'))]
 SR=24000;t=.12;buf=[np.zeros(int(t*SR))];out=[];words=[]
 for id,v,s,g,tx in L:
-    a,_=k.create(tx,voice=v,speed=s,lang='en-gb' if v[0]=='b' else 'en-us')
+    # voice@1.3 = pitched up 1.3x (tiny creature voice), same talking speed
+    v,_,pt=v.partition('@');pt=float(pt or 1)
+    a,_=k.create(tx,voice=v,speed=s/pt,lang='en-gb' if v[0]=='b' else 'en-us')
     a=np.asarray(a).squeeze()
+    if pt!=1:a=resample_poly(a,100,round(100*pt))
     e=np.convolve(np.abs(a),np.ones(480)/480,'same');i=np.where(e>.012)[0];a=a[max(0,i[0]-300):i[-1]+900]
     a=a/np.abs(a).max()*.85
     d=len(a)/SR; e=np.convolve(np.abs(a),np.ones(480)/480,'same')
