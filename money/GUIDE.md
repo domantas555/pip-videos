@@ -17,6 +17,7 @@ Defines `draw()`: `bg();`, then scenes, then `captions()`. `L[i]` = start of lin
 - `sc(i,j,fn)` scene for lines i to j. `at(x,y,scale,fn,rot)`, `al(alpha,fn)`, `pop(t0,dur)`, `ss(t0,t1)` 0->1, `eo(t0,t1)`, `mix`, `cl`, `rnd(n)`.
 - `T(text,x,y,size,{m:1 thin,ls,gl:glow,c:colour})`, `usd(n)`, `line(points,colour,width,dash)`, `rr(x,y,w,h,r,fill,stroke,lw)`, `S`, `Fi`, `glow/ng`, `lg(x0,y0,x1,y1,...colours)`, `wh(alpha)`.
 - Things: `guy({look,wide,sad,mad,sleep,walk,L:[x,y],R:[x,y] hands,front,top})` feet at 0,0, about 470 tall; `house()`, `bin()`, `vend()`, `dumb()`, `brick()`, `pyr(x,y,s,build(t0)|fly(t0))` cash pyramid, `coin(r)`, `loop(x,y,r,a)`, `spot(x,a)`, `floor()`, `title(n,text,size,line)`.
+- Other men: `man({kind:'chef'|'carp'|'suit',look,wide,sad,mad,happy,walk,ph,L,R,front,top})`, same size and hands as `guy()`; `mini(x,y,s,ph)` small customer. Add new kinds in head.js so characters vary.
 - Floor is y=1260. Titles y 300-620. Captions are drawn at y 1490; keep y>1560 empty (app buttons). Keep text within x 50-1030: PRESSURE WASHING fits at size 98.
 
 ## sfx.py
