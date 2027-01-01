@@ -18,7 +18,7 @@ Defines `draw()`: `bg();`, then scenes, then `captions()`. `L[i]` = start of lin
 - `T(text,x,y,size,{m:1 thin,ls,gl:glow,c:colour})`, `usd(n)`, `line(points,colour,width,dash)`, `rr(x,y,w,h,r,fill,stroke,lw)`, `S`, `Fi`, `glow/ng`, `lg(x0,y0,x1,y1,...colours)`, `wh(alpha)`.
 - Things: `guy({look,wide,sad,mad,sleep,walk,L:[x,y],R:[x,y] hands,front,top})` feet at 0,0, about 470 tall; `house()`, `bin()`, `vend()`, `dumb()`, `brick()`, `pyr(x,y,s,build(t0)|fly(t0))` cash pyramid, `coin(r)`, `loop(x,y,r,a)`, `spot(x,a)`, `floor()`, `title(n,text,size,line)`.
 - Villain: `boss({look,wide,sad,sweat,walk,L,R,front,top})`, pale suit and fedora.
-- Other men: `man({kind:'chef'|'carp'|'suit',look,wide,sad,mad,happy,walk,ph,L,R,front,top})`, same size and hands as `guy()`; `mini(x,y,s,ph)` small customer. Add new kinds in head.js so characters vary.
+- Other men: `man({kind:'chef'|'carp'|'suit'|'barista'|'hood'|'plumb',look,wide,sad,mad,happy,walk,ph,L,R,front,top})`, same size and hands as `guy()`; `mini(x,y,s,ph)` small customer. Add new kinds in head.js so characters vary.
 - Floor is y=1260. Titles y 300-620. Captions are drawn at y 1490; keep y>1560 empty (app buttons). Keep text within x 50-1030: PRESSURE WASHING fits at size 98.
 
 ## sfx.py

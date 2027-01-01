@@ -1,0 +1,18 @@
+[
+["He bought a ONE thousand dollar phone. He paid TWO thousand.", 0.25, "He bought a one thousand dollar phone. He paid two thousand."],
+["Same phone. Here's the trick.", 0.3],
+["Say he puts it on a credit card. Two percent interest a month.", 0.2],
+["The bill says. Minimum payment. Twenty-five dollars.", 0.2, "The bill says, minimum payment, twenty-five dollars."],
+["Easy, he thinks.", 0.35],
+["But twenty of that is interest. Only FIVE dollars pays for the phone.", 0.3, "But twenty of that is interest. Only five dollars pays for the phone."],
+["He still owes nine hundred and ninety-five.", 0.3],
+["So he keeps paying. For almost SEVEN years.", 0.25, "So he keeps paying. For almost seven years."],
+["The phone died in year three. The debt didn't.", 0.4],
+["Now change one number. Pay FIFTY a month.", 0.25, "Now change one number. Pay fifty a month."],
+["The interest is still twenty. But now thirty hits the debt.", 0.25],
+["Gone in twenty-six months. Around thirteen hundred dollars in total.", 0.3],
+["Double the payment. Less than a THIRD of the time.", 0.35, "Double the payment. Less than a third of the time."],
+["It's still not free. And fifty a month has to fit your budget.", 0.3],
+["The minimum keeps the bank happy. It doesn't set you free.", 0.35],
+["So. Buy it now? Or save up first?", 1.3]
+]
