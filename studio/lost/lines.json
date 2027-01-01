@@ -1,19 +1,163 @@
-[["hook","",1.13,0.3,"In my town, everything you lose ends up in one little shop."],
-["mayor","",1.13,0.15,"The mayor lost his temper."],
-["jar","",1.08,0.3,"They keep it in a jar."],
-["teach","",1.13,0.15,"My teacher lost her voice."],
-["box","",1.08,0.3,"It was singing in a box."],
-["keys","",1.13,0.35,"And one man lost his keys so often, he has his own room."],
-["pip","",1.13,0.3,"But me? I'm Pip. And I only lost one sock."],
-["back","",1.1,0.25,"But on the very last shelf, behind all the dust, sat a little old bear."],
-["b1","bm_fable@1.22",0.95,0.4,"Is it my turn?"],
-["years","",1.08,0.3,"He had been waiting there, for sixty years."],
-["tag","",1.08,0.25,"And on his foot, there was a name."],
-["tag2","",1.0,0.4,"My grandpa's name."],
-["run","",1.13,0.3,"So I forgot my sock, and I ran!"],
-["door","",1.08,0.3,"Grandpa opened the door. And he didn't say a word."],
-["hug","",1.05,0.3,"He just hugged that bear."],
-["six","",1.05,0.5,"And for one minute, my grandpa was six years old again."],
-["then","",1.1,0.3,"Then he wiped his eyes, and asked me one question."],
-["g1","bm_george",0.92,0.35,"Pip, that shop."],
-["g2","bm_george",0.9,2.1,"Do they also have my hair?"]]
+[
+[
+"h0",
+"",
+1.15,
+0.1,
+"This man just lost his head!"
+],
+[
+"h1",
+"am_fenrir",
+1.05,
+0.15,
+"I'm over here!"
+],
+[
+"h2",
+"",
+1.18,
+0.1,
+"Relax. It happens every day."
+],
+[
+"h3",
+"am_fenrir",
+1.0,
+0.3,
+"That's not me!"
+],
+[
+"hook",
+"",
+1.13,
+0.3,
+"In my town, everything you lose ends up in one little shop."
+],
+[
+"mayor",
+"",
+1.13,
+0.15,
+"The mayor lost his temper."
+],
+[
+"jar",
+"",
+1.08,
+0.3,
+"They keep it in a jar."
+],
+[
+"teach",
+"",
+1.13,
+0.15,
+"My teacher lost her voice."
+],
+[
+"box",
+"",
+1.08,
+0.3,
+"It was singing in a box."
+],
+[
+"keys",
+"",
+1.13,
+0.35,
+"And one man lost his keys so often, he has his own room."
+],
+[
+"pip",
+"",
+1.13,
+0.3,
+"But me? I'm Pip. And I only lost one sock."
+],
+[
+"back",
+"",
+1.1,
+0.25,
+"But on the very last shelf, behind all the dust, sat a little old bear."
+],
+[
+"b1",
+"bm_fable@1.22",
+0.95,
+0.4,
+"Is it my turn?"
+],
+[
+"years",
+"",
+1.08,
+0.3,
+"He had been waiting there, for sixty years."
+],
+[
+"tag",
+"",
+1.08,
+0.25,
+"And on his foot, there was a name."
+],
+[
+"tag2",
+"",
+1.0,
+0.4,
+"My grandpa's name."
+],
+[
+"run",
+"",
+1.13,
+0.3,
+"So I forgot my sock, and I ran!"
+],
+[
+"door",
+"",
+1.08,
+0.3,
+"Grandpa opened the door. And he didn't say a word."
+],
+[
+"hug",
+"",
+1.05,
+0.3,
+"He just hugged that bear."
+],
+[
+"six",
+"",
+1.05,
+0.5,
+"And for one minute, my grandpa was six years old again."
+],
+[
+"then",
+"",
+1.1,
+0.3,
+"Then he wiped his eyes, and asked me one question."
+],
+[
+"g1",
+"bm_george",
+0.92,
+0.35,
+"Pip, that shop."
+],
+[
+"g2",
+"bm_george",
+0.9,
+2.1,
+"Do they also have my hair?"
+]
+]

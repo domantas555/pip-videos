@@ -136,3 +136,9 @@ function stars(s,n=70){const r=rng(5);for(let i=0;i<n;i++){const m=mesh(SP,new T
 function clockTower(p,x,z,h=8){const g=grp(p,x,0,z);box(g,2.6,h,2.6,'#e9c9a0',0,h/2,0,.08);box(g,3,.4,3,'#b5633c',0,h,0,.08);const c=mesh(new THREE.ConeGeometry(2.2,2.4,4),M('#4f6fb5'),0,h+1.4,0,g);c.rotation.y=PI/4;return g}
 const eo=(a,d,t)=>1-pow(1-cl((t-a)/d),3);
 function floatOff(o,t,t0,sp=1,i=0){const k=max(0,t-t0);o.position.y=(o.y0??=o.position.y)+k*k*.5*sp;o.rotation.z=sin(k*1.3+i)*.35*min(1,k)}
+
+// ---------- big openings: shake the camera, a flood wave with foam, a head without a body
+const shake=(t,k)=>[sin(t*71)*k,cos(t*63)*k];
+function wave(s,w=11){const g=grp(s),r=rng(4),bm=new THREE.MeshStandardMaterial({color:'#2f9fe8',roughness:.2}),dm=new THREE.MeshStandardMaterial({color:'#1f7fd0',roughness:.25}),a=[];for(let i=0;i<9;i++){const m=mesh(SP,i%2?bm:dm,(i-4)*w/8,0,0,g);m.scale.set(2.1,2.6,1.7);a.push(m)}const bk=mesh(new THREE.BoxGeometry(w*1.6,3.2,26),dm,0,0,-13,g);const f=[];for(let i=0;i<70;i++){const m=mesh(SP,cloudM,0,0,0,g);m.castShadow=false;m.k=[(r()-.5)*w*1.15,r(),r()];f.push(m)}
+ return{g,f(t,H=1){a.forEach((m,i)=>{m.position.y=.3*H+sin(t*9+i*1.7)*.3;m.scale.y=(2.5+sin(t*7+i*2.1)*.4)*H});bk.position.y=-.1+(H-1)*1.2;f.forEach((m,i)=>{const e=(t*1.5+m.k[1])%1;m.position.set(m.k[0],2.5*H+sin(e*PI)*(.5+m.k[2]*1.3)-e*.9,.5+e*1.7);m.scale.setScalar((.12+m.k[2]*.26)*sin(min(1,e*1.1+.12)*PI)+.03)})}}}
+const headOnly=c=>{c.legs.forEach(l=>l.l.visible=false);c.b.children.forEach(m=>{if(m!==c.h)m.visible=false});c.b.position.y=0;c.h.position.y=0;return c};

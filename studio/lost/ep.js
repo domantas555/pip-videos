@@ -1,4 +1,4 @@
-window.CC={b1:'#ffc27a',g1:'#8fe0ff',g2:'#8fe0ff'};
+window.CC={h1:'#8fe0ff',h3:'#8fe0ff',b1:'#ffc27a',g1:'#8fe0ff',g2:'#8fe0ff'};
 const ln=id=>LN[id].s;
 const BC='#c08a55',BL='#ecd0a4';
 // the old bear. y=0 is where he sits; soles of the feet face the camera
@@ -24,6 +24,13 @@ function temper(p,s=1){const g=grp(p);g.scale.setScalar(s);ball(g,.5,'#f0402f',0
 function porch(sky='day'){const s=scene(sky);town(s,{seed:5,noback:1});house(s,0,-2.2,{seed:31,w:4.6,h:3.9,c:'#bfe0d0',door:0});box(s,1.45,2.75,.14,new THREE.MeshBasicMaterial({color:'#ffe9b8'}),0,1.35,-.62,.05);const dr=grp(s,-.7,0,-.5);box(dr,1.4,2.65,.1,'#d9784a',.7,1.32,0,.05);ball(dr,.08,'#ffd23f',1.2,1.3,.1);for(const x of[-1.9,1.9]){ball(s,.5,'#5fae4d',x,.35,-.2);for(let i=0;i<4;i++)ball(s,.1,SH[i],x+cos(i*1.6)*.3,.68,.1+sin(i*1.6)*.25)}return{s,dr}}
 const hold=(c,b,s=.6,y=.32,z=.58)=>{c.g.add(b.g);b.g.position.set(0,y,z);b.g.scale.setScalar(s);c.arm(.5,.5,-1.15,-1.15)};
 
+// 0 opening: the man who lost his head
+const HM={seed:9,hair:'#3b2620',style:3,shirt:'#ef5b5b',skin:'#f2c39b',stache:'#3b2620',pants:'#39507e'};
+const nohead=(s,O={})=>{const c=person(s,{...HM,...O});c.h.visible=false;box(c.b,.46,.12,.34,'#ffffff',0,.86,0,.06);return c};
+sc(ln('h0'),()=>{const s=scene('day');town(s,{seed:3});const m=nohead(s,{z:2,L:.7}),a=person(s,{x:-1.7,z:-.6,seed:61,ry:.5,shirt:'#7b61d9'}),b=person(s,{x:1.7,z:-.6,seed:64,ry:-.5,shirt:'#36b5a2'}),d=dog(s,1.5,0,2.2,.9);d.g.rotation.y=PI;return[s,t=>{m.g.position.x=sin(t*4.2)*.55;m.g.rotation.y=cos(t*4.2)*.5;m.walk(t*15,.6).arm(1.25+sin(t*13)*.9,1.25-sin(t*13)*.9,-.5,-.5);[a,b].forEach((c,i)=>{c.face('wow-open').arm(2.4+sin(t*24+i)*.3,2.4-sin(t*24+i)*.3);c.g.position.y=abs(sin(t*13+i))*.15});d.h.rotation.z=.3*max(0,sin(t*16));d.g.position.y=abs(sin(t*12))*.12;const k=ss(0,1.5,t);s.look(.1,2.2,9.6-k*2.0,0,1.75,1)}]});
+sc(ln('h1'),()=>{const s=scene('day');shop(s,{seed:5,skip:(x,y)=>y==2.7&&abs(x)<1.1});const g=grp(s,0,2.8,-.35),h=headOnly(person(g,{...HM}));h.g.scale.setScalar(1.15);return[s,t=>{const k=el(ln('h1')-.05,.3,t);g.position.y=2.78+abs(sin(t*15))*.1;h.g.rotation.z=sin(t*15)*.1;h.face(talk(t)?'open-open':'open-grin');s.look(0,3.5,8.2-k*1.9,0,3.15,-.5)}]});
+sc(ln('h2'),()=>{const s=scene('day');shop(s,{seed:5,skip:(x,y)=>(y==2.7||y==4.1)&&abs(x)<1.3});const g=grp(s,-.75,2.8,-.35),h=headOnly(person(g,{...HM}));const B=toyball(s,.85,3.3,-.3,'#4aa3e8',.52),m=nohead(s,{x:.6,z:1.35,L:.55,ry:PI});const q=W('h2','happens'),q2=ln('h2')+1.15;const A=ln('h3');
+ return[s,t=>{const k=ss(q-.25,q+.2,t),r=ss(q2-.35,q2,t);m.arm(.2,.2,-1.7*k*(1-r),-1.7*k*(1-r));m.g.rotation.y=lerp(PI,0,r);m.g.position.y=r>0&&t<q2+.4?abs(sin((t-q2)*9))*.2:0;const P=new THREE.Vector3(.85,3.3,-.3),N=new THREE.Vector3(.6,2.05+m.g.position.y,1.35);B.position.lerpVectors(P,N,ss(q,q2-.35,t));B.rotation.y=t*2*(1-r);if(t>A-.05)m.arm(2.2+sin(t*16)*.3,2.2-sin(t*16)*.3);h.face(t<q?'open-grin':t<A?'side-line':talk(t)?'mad-open':'mad-line');h.g.rotation.z=t>A?sin(t*34)*.07:0;s.look(0,2.9,10.2-(t-ln('h2'))*.45,0,2.55,0)}]});
 // 1 lost things walk into the shop
 sc(ln('hook'),()=>{const s=scene('day');town(s,{seed:12,noback:1});house(s,0,-2.2,{seed:30,w:4.8,h:3.6,c:'#ffe0a0',door:0});box(s,1.5,2.5,.14,new THREE.MeshBasicMaterial({color:'#5a3a4a'}),0,1.25,-.62,.05);sign(s,4.0,1.15,0,3.5,-.05,'LOST & FOUND','#e2475b','#fff3d0',.62);const it=[sock(s,0,0,0,'#36b5a2',1.1),umbrella(s,0,0,0,'#7b61d9'),glove(s,0,0,0,'#ff9f43'),key(s,0,0,0,1.6),toyball(s,0,0,0,'#4aa3e8',.34),sock(s,0,0,0,'#ff6f9f',1.1),glove(s,0,0,0,'#4f74c9')];
  return[s,t=>{it.forEach((m,i)=>{const e=((t*.42+i/7)%1),x=(i%2?1:-1)*(1.9+(i%3)*.25)*pow(1-e,1.1);m.position.set(x,.55+abs(sin(t*11+i))*.55,lerp(2.9,-.9,e));m.rotation.z=sin(t*11+i)*.25});s.look(.2,2.7,12.2-t*.55,0,2.35,0)}]});
