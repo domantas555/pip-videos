@@ -4,7 +4,43 @@ a=src.index("for t in (W('hook'");b=src.index("# music")
 src=src.replace("sf.read('voice.wav')","sf.read(D+'/voice.wav')").replace("open('t.json')","open(D+'/t.json')").replace("'mix.wav'","D+'/mix.wav'")
 a=src.index("for t in (W('hook'");b=src.index("# music")
 S=lambda:0
-ev={'shadow':'''
+ev={'chicken':'''
+def cluck(t,g=1,n=3):
+    for i in range(n):put(fx,t+i*.13,slide(.09,620+i*40,430),.07*g);put(fx,t+i*.13,bp(rs.normal(size=3600),500,2200)*np.hanning(3600),.12*g)
+    put(fx,t+n*.13,slide(.26,520,980),.08*g)
+def step(t,g=.6):put(fx,t,thud(),g);put(fx,t,rumble(.35),g*1.2)
+for i in range(3):step(.04+i*.285,.9)
+cluck(.42,1.2);cluck(W('h0','chicken'),1.5,2)
+q=L['h1']['s'];put(fx,q,slide(.48,1500,350),.09);q=W('h1','sat')+.12;put(fx,q,thud(),1.4);put(fx,q,rumble(1.0),2.6);put(fx,q,bp(rs.normal(size=26000),200,4000)*np.exp(-np.arange(26000)/5000),.5);put(fx,q+.1,boing(1,.5),.22)
+for i in range(4):put(fx,L['h2']['s']+.1+i*.3,pop(),.12,(-1)**i*.5)
+for i in range(3):put(fx,L['hook']['s']+.3+i*.5,slide(.4,330,210),.035)
+q=W('hook','is');put(fx,q,pop(),.45);put(fx,q,whoosh(.4),.35);put(fx,q+.05,boing(1,.4),.14)
+for i in range(4):put(fx,L['mayor']['s']+.1+i*.3,whoosh(.2,700,5000),.3,(-1)**i*.3)
+for i in range(18):put(fx,L['wings']['s']+.02+i*.066,bp(rs.normal(size=1600),1500,6000)*np.hanning(1600),.22,(-1)**i*.4)
+q=L['baker']['s'];put(fx,q,rumble(.9),1.3);put(fx,q+.8,thud(),.6);put(fx,W('baker','now'),pop(),.35);put(fx,W('baker','now')+.06,ding(1568),.08)
+for i in range(12):put(fx,L['teach']['s']+.05+i*.17,bp(rs.normal(size=3600),2200,8000)*np.hanning(3600),.16,(-1)**i*.5)
+q=W('teach','thank');put(fx,q-.05,slide(.5,420,240),.07)
+q=W('pip','and')+.1;put(fx,q,pop(),.3);put(fx,q+.05,ding(1319),.06)
+q=W('size','big');put(fx,L['size']['s'],slide(.9,220,520),.07);put(fx,q,whoosh(.4),.4);cluck(L['size']['e']+.05,1.3)
+for i in range(4):put(fx,L['mom']['s']+.3+i*.35,ding(1319+i*140),.045)
+for i in range(6):put(fx,L['wash']['s']+.02+i*.12,bp(rs.normal(size=4200),900,5000)*np.hanning(4200),.28,(-1)**i*.4)
+q=W('sit','sat')+.1;put(fx,q,thud(),1.0);put(fx,q,rumble(.5),1.4);put(fx,q+.03,slide(.3,900,260),.1);put(fx,q+.1,boing(0,.4),.13)
+put(fx,L['bed']['s']+.3,pop(),.2)
+for i in range(3):put(fx,L['bed']['s']+1.2+i*.3,slide(.25,760-i*60,520-i*50),.05)
+r0=L['snow']['s'];r1=L['under']['s'];put(fx,r0,bp(rs.normal(size=int((r1-r0)*SR)),350,1600)*(.6+.4*np.sin(2*np.pi*.7*tt(r1-r0)[:int((r1-r0)*SR)])),.11)
+for i in range(16):put(fx,W('snow','and')+i*.09,ding(2600+(i%3)*200),.018,(-1)**i*.4)
+q=W('open','opened');put(fx,q,whoosh(.8,300,3000),.5)
+for f,d in((784,0),(988,.1),(1175,.2),(1568,.3)):put(fx,q+.25+d,ding(f),.07)
+for i in range(3):put(fx,L['under']['s']+.2+i*.6,slide(.45,300,200),.03)
+cluck(L['keep']['s']+.02,.8)
+for i in range(7):put(fx,L['keep']['s']+.5+i*.2,pop(),.14,(-1)**i*.5)
+put(fx,W('prob','little')-.15,ding(700),.08)
+q=W('last','dream');put(fx,q-.3,pop(),.25);put(fx,q-.2,ding(1175),.06);put(fx,q,ding(1480),.05)
+q=W('me','dreamed')-.02;put(fx,q-.25,slide(.27,1400,300),.08);put(fx,q,thud(),1.5);put(fx,q,rumble(1.2),3)
+q=W('me','me');put(fx,q,boing(1,.5),.2)
+for f,d in((784,.1),(988,.2),(1175,.3),(1568,.4),(2093,.52)):put(fx,q+d,ding(f),.08)
+cluck(q+.95,1.2);put(fx,q+.55,thud(),.5)
+''','shadow':'''
 def zz(t):put(fx,t,slide(.7,420,180),.05)
 h=W('hook','shows');[put(fx,h+i*.24,pop(),.12,(-1)**i*.4) for i in range(5)]
 zz(5.3);zz(5.9);put(fx,8.65,whoosh(.7,500,4500),.8);put(fx,8.7,slide(.6,500,1400),.05)
@@ -211,10 +247,54 @@ put(fx,L['g1']['s']-.15,pop(),.1)
 q=W('g2','hair')-.45;put(fx,q-.05,whoosh(.3),.4);put(fx,q+.2,ding(2400),.1);put(fx,q+.33,ding(2800),.07)
 Z=L['g2']['e']+.35;put(fx,Z,boing(1,.7),.35);put(fx,Z,pop(),.4)
 for f,d in((784,.1),(988,.2),(1175,.3),(1568,.4),(2093,.52)):put(fx,Z+d,ding(f),.08)
+''','moon':'''
+def step(t,g=.3):put(fx,t,thud(),g)
+def rol(a,b,g=1.6):
+    put(fx,a,rumble(b-a),g);i=0
+    while a+i*.35<b:put(fx,a+i*.35,thud(),g*.35);i+=1
+rol(.02,1.25,2.4);put(fx,.02,slide(.5,1300,420),.07)
+for i in range(7):step(.1+i*.2,.2)
+put(fx,L['m0']['s']-.05,whoosh(.3,500,4000),.6);rol(L['m0']['s'],L['h1']['s'],1.8);rol(L['h1']['s'],L['hook']['s']-.05,2.2)
+for i in range(7):put(fx,L['h1']['s']+i*.13,pop(),.1,(-1)**i*.4)
+for f,d in((784,0),(988,.14),(1175,.28)):put(fx,L['hook']['s']+.2+d,ding(f),.05)
+for i in range(4):put(fx,W('hook','and')+.1+i*.45,slide(.3,260,380),.05)
+q=W('mayor','hat')-.1;put(fx,L['mayor']['s']+.1,slide(.7,300,500),.05);put(fx,q,boing(1,.5),.25);put(fx,q,whoosh(.4),.4)
+q=W('baker','took')+.1
+for i in range(3):put(fx,q+i*.13,bp(rs.normal(size=2600),600,5000)*np.exp(-np.arange(2600)/500),.7)
+for i in range(5):put(fx,L['half']['s']+.1+i*.2,bp(rs.normal(size=1700),700,3500)*np.exp(-np.arange(1700)/400),.25)
+put(fx,W('half','half'),ding(700),.07)
+put(fx,W('pip','and'),pop(),.25);q=W('rule','do')
+for i in range(4):put(fx,q+i*.2,ding(880),.08)
+put(fx,q,pop(),.35)
+for i in range(6):put(fx,L['nose']['s']+.1+i*.15,slide(.1,1300,1700),.03,(-1)**i*.3)
+q=L['nose']['s']+1.02;put(fx,q,slide(.5,400,2200),.1);put(fx,q,whoosh(.5,600,6000),.5)
+q=W('fall','fell')+.12;put(fx,L['fall']['s']-.45,slide(.45+q-L['fall']['s'],1700,300),.09);put(fx,q,thud(),1.5);put(fx,q,rumble(1.1),3);put(fx,q,bp(rs.normal(size=26000),150,3500)*np.exp(-np.arange(26000)/6000),.5)
+rol(W('fall','and'),L['wall']['s']-.1,1.8)
+for i in range(7):put(fx,L['wash']['s']+.05+i*.09,pop(),.16,(-1)**i*.4)
+q=W('wash','through',1)
+for i in range(4):put(fx,q+.05+i*.11,whoosh(.18,700,5000),.4,(-1)**i*.5)
+for i in range(3):step(L['wall']['s']+i*.2,.25)
+q=W('wall','into')+.1;put(fx,q,thud(),1.1);put(fx,q+.02,boing(0,.4),.16)
+for i in range(4):put(fx,q+.15+i*.12,ding(1700+(i%2)*300),.05)
+for t in(W('close','came')-.1,W('close','closer'),W('close','closer',1)-.1):put(fx,t,thud(),.8);put(fx,t,rumble(.5),1.5)
+q=W('close','nose')-.05;put(fx,q,pop(),.5);put(fx,q,boing(1,.25),.18)
+q=L['tag']['s']
+for f,d in((1047,0),(1319,.09),(1568,.18),(2093,.27)):put(fx,q+d,ding(f),.08)
+put(fx,q,pop(),.4)
+put(fx,W('bil','but')+.5,slide(.5,520,360),.04)
+q=L['play']['s']
+for i in range(11):put(fx,q+.1+i*.22,pop(),.13,(-1)**i*.5)
+for i in range(5):put(fx,W('play','all')+i*.44,boing(1,.35),.1)
+put(fx,L['up']['s']+.1,slide(1.5,260,900),.06)
+for i in range(3):put(fx,W('up','to')+.15+i*.35,ding(1047),.05)
+put(fx,L['see']['s']-.05,pop(),.25);put(fx,L['no']['s'],ding(1319),.06)
+Z=L['no']['e']+.45
+for i in range(6):put(fx,Z+i*.13,slide(.1,420-i*15,330-i*15),.09)
+for f,d in((1047,.75),(1319,.84),(1568,.93),(2093,1.02)):put(fx,Z+d,ding(f),.06)
 '''}[D]
-cfg={'cloud':((22.48,28.28),(38.68,45.08),(9,9),126),'lost':((-1,-1),(18.91,38.11),(9,9),122),'sneeze':((-1,-1),(18.0,23.4),(9,9),128),'newyear':((-1,-1),(17.2,31.7),(9,9),126),'houses':((18.1,24.7),(26.3,35.8),(9,9),122),'shadow':((-1,-1),(22.0,33.5),(9,9),124),'words':((22.8,38.6),(-1,-1),(48.9,60),130),'gravity':((25.0,28.2),(12,24.9),(9,9),118)}[D]
+cfg={'chicken':((-1,-1),(25.0,35.1),(9,9),126),'moon':((19.2,27.6),(29.4,33.3),(9,9),128),'cloud':((22.48,28.28),(38.68,45.08),(9,9),126),'lost':((-1,-1),(18.91,38.11),(9,9),122),'sneeze':((-1,-1),(18.0,23.4),(9,9),128),'newyear':((-1,-1),(17.2,31.7),(9,9),126),'houses':((18.1,24.7),(26.3,35.8),(9,9),122),'shadow':((-1,-1),(22.0,33.5),(9,9),124),'words':((22.8,38.6),(-1,-1),(48.9,60),130),'gravity':((25.0,28.2),(12,24.9),(9,9),118)}[D]
 src=src[:a]+ev+src[b:]
 src=src.replace("60/126",f"60/{cfg[3]}").replace("dan=18.6<t<31.5;top=31.5<=t<37.6",f"dan={cfg[0][0]}<t<{cfg[0][1]};top={cfg[1][0]}<=t<{cfg[1][1]}").replace("stop=50.5<t<52.6",f"stop={cfg[2][0]}<t<{cfg[2][1]}" if D=='words' else "stop=False")
-key={'cloud':"A=[[65,69,72],[62,65,69],[58,62,65],[60,64,67]];B=[[62,65,69],[58,62,65],[55,58,62],[57,61,64]]",'lost':"A=[[62,66,69],[67,71,74],[59,62,66],[57,61,64]];B=[[59,62,66],[55,59,62],[62,66,69],[57,61,64]]",'sneeze':"A=[[64,68,71],[69,73,76],[61,64,68],[66,71,74]];B=[[61,64,68],[57,61,64],[59,63,66],[56,59,64]]",'newyear':"A=[[60,64,67],[65,69,72],[57,60,64],[67,71,74]];B=[[57,60,64],[65,69,72],[60,64,67],[67,71,74]]",'houses':"A=[[64,68,71],[61,64,68],[57,61,64],[59,63,66]];B=[[61,64,68],[57,61,64],[54,57,61],[56,60,63]]",'shadow':"A=[[62,66,69],[59,62,66],[55,59,62],[57,61,64]];B=[[59,62,66],[55,59,62],[52,55,59],[54,58,61]]",'words':"A=[[65,69,72],[60,64,67],[62,65,69],[58,62,65]];B=[[62,65,69],[58,62,65],[55,58,62],[57,61,64]]",'gravity':"A=[[67,71,74],[64,67,71],[60,64,67],[62,66,69]];B=[[64,67,71],[60,64,67],[57,60,64],[59,63,66]]"}[D]
+key={'chicken':"A=[[67,71,74],[60,64,67],[64,67,71],[62,66,69]];B=[[64,67,71],[60,64,67],[57,60,64],[59,63,66]]",'moon':"A=[[63,67,70],[60,63,67],[56,60,63],[58,62,65]];B=[[60,63,67],[56,60,63],[53,56,60],[55,59,62]]",'cloud':"A=[[65,69,72],[62,65,69],[58,62,65],[60,64,67]];B=[[62,65,69],[58,62,65],[55,58,62],[57,61,64]]",'lost':"A=[[62,66,69],[67,71,74],[59,62,66],[57,61,64]];B=[[59,62,66],[55,59,62],[62,66,69],[57,61,64]]",'sneeze':"A=[[64,68,71],[69,73,76],[61,64,68],[66,71,74]];B=[[61,64,68],[57,61,64],[59,63,66],[56,59,64]]",'newyear':"A=[[60,64,67],[65,69,72],[57,60,64],[67,71,74]];B=[[57,60,64],[65,69,72],[60,64,67],[67,71,74]]",'houses':"A=[[64,68,71],[61,64,68],[57,61,64],[59,63,66]];B=[[61,64,68],[57,61,64],[54,57,61],[56,60,63]]",'shadow':"A=[[62,66,69],[59,62,66],[55,59,62],[57,61,64]];B=[[59,62,66],[55,59,62],[52,55,59],[54,58,61]]",'words':"A=[[65,69,72],[60,64,67],[62,65,69],[58,62,65]];B=[[62,65,69],[58,62,65],[55,58,62],[57,61,64]]",'gravity':"A=[[67,71,74],[64,67,71],[60,64,67],[62,66,69]];B=[[64,67,71],[60,64,67],[57,60,64],[59,63,66]]"}[D]
 i=src.index("A=[[60");j=src.index(";pat=");src=src[:i]+key+src[j:]
 exec(src)

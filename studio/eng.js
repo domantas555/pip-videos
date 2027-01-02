@@ -65,8 +65,8 @@ function person(p,O={}){
   if(st==3){const k=box(h,.8,.22,.3,hair,.16,1.12,.46,.1);k.rotation.z=-.16}}
  if(O.glasses)for(const s of[-1,1]){const t=mesh(new THREE.TorusGeometry(.19,.028,8,24),M('#2b2433'),s*.21,.57,.57,h)}
  if(O.stache)for(const s of[-1,1]){const t=box(h,.34,.13,.12,O.stache,s*.15,.31,.56,.06);t.rotation.z=-s*.25}
- if(O.tophat){mesh(new THREE.CylinderGeometry(.5,.46,.75,28),M('#2a2438'),0,1.55,0,h);mesh(new THREE.CylinderGeometry(.8,.8,.07,32),M('#2a2438'),0,1.2,0,h);mesh(new THREE.CylinderGeometry(.49,.485,.16,28),M('#e2475b'),0,1.32,0,h)}
- if(O.chef){mesh(new THREE.CylinderGeometry(.5,.5,.4,28),M('#ffffff'),0,1.32,0,h);for(let i=0;i<6;i++)ball(h,.3,'#ffffff',cos(i*1.047)*.34,1.62,sin(i*1.047)*.34);ball(h,.36,'#ffffff',0,1.76,0)}
+ if(O.tophat){mesh(new THREE.CylinderGeometry(.5,.46,.75,28),M('#2a2438'),0,1.43,0,h);mesh(new THREE.CylinderGeometry(.8,.8,.07,32),M('#2a2438'),0,1.07,0,h);mesh(new THREE.CylinderGeometry(.49,.485,.16,28),M('#e2475b'),0,1.19,0,h)}
+ if(O.chef){mesh(new THREE.CylinderGeometry(.5,.5,.4,28),M('#ffffff'),0,1.2,0,h);for(let i=0;i<6;i++)ball(h,.3,'#ffffff',cos(i*1.047)*.34,1.5,sin(i*1.047)*.34);ball(h,.36,'#ffffff',0,1.64,0)}
  if(O.sash){const q=box(b,.2,1.05,.6,'#e2475b',0,.44,0,.04);q.rotation.z=.72;q.scale.x=.9;ball(b,.12,'#ffd23f',.2,.3,.31)}
  if(O.apron){box(b,.62,.62,.05,'#ffffff',0,.32,.29,.02)}
  if(O.beanie){ // Pip's mint bobble beanie with a leaf sprout
